@@ -15,7 +15,7 @@ public class HomeController {
                 "application", "Student Management API",
                 "status", "Running",
                 "swagger", "/swagger-ui/index.html",
-                "version", "1.0"
+                "version", "1.0.0"
         );
     }
 }
