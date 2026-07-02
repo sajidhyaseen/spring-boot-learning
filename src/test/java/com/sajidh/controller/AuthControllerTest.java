@@ -20,7 +20,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.hamcrest.Matchers.hasItems;
 
-@WebMvcTest(AuthController.class)
+@WebMvcTest(controllers = AuthController.class, properties = {
+        "jwt.expiration=86400000",
+        "jwt.secret=testSecretKeyMustBeLongEnoughForValidationToPass123456!"
+})
 @AutoConfigureMockMvc(addFilters = false)
 class AuthControllerTest {
 
