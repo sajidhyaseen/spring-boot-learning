@@ -4,289 +4,207 @@
 
 ![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
 
-![JWT](https://img.shields.io/badge/JWT-Security-red)
+![GitHub Actions](https://img.shields.io/github/actions/workflow/status/Agentz47/spring-boot-learning/build.yml)
 
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
----
+# 🎓 Student Management API
 
-# Student Management REST API
+A production-ready RESTful API built using **Spring Boot 3**.
 
-A secure Student Management REST API built with Spring Boot.
-
-The application provides CRUD operations for students and departments while implementing JWT authentication, refresh tokens, role-based authorization, validation, global exception handling, Docker containerization, and Swagger documentation.
-
-The project demonstrates modern Spring Boot development practices suitable for learning and portfolio purposes.
+This project demonstrates modern backend development practices including authentication, authorization, Docker, CI/CD, automated testing, and cloud deployment.
 
 ---
 
-## Features
+# 🚀 Live Demo
 
-- User Registration
-- User Login
+### API
+
+https://spring-boot-learning-production.up.railway.app
+
+### Swagger UI
+
+https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html
+
+---
+
+# ✨ Features
+
 - JWT Authentication
 - Refresh Token Authentication
-- Role-Based Authorization (USER / ADMIN)
+- Role-based Authorization (ADMIN / USER)
 - Student CRUD Operations
-- Department CRUD Operations
-- Input Validation
+- Department Management
+- Pagination
+- Sorting
+- Dynamic Filtering (JPA Specifications)
+- Bean Validation
 - Global Exception Handling
-- Swagger API Documentation
-- Unit Testing
-- Controller Testing
+- Standard API Responses
+- Swagger / OpenAPI Documentation
 - Docker Support
-- Docker Compose Support
-- Spring Profiles
+- Railway Deployment
+- GitHub Actions CI
 
 ---
 
-## Technologies
+# 🛠 Tech Stack
 
-### Backend
-
-- Java 21
-- Spring Boot 3
-- Spring Security
-- Spring Data JPA
-- Hibernate
-
-### Database
-
-- MySQL
-
-### Authentication
-
-- JWT
-- Refresh Tokens
-
-### Testing
-
-- JUnit 5
-- Mockito
-- MockMvc
-
-### Documentation
-
-- Swagger / OpenAPI
-
-### DevOps
-
-- Docker
-- Docker Compose
-
-### Build Tool
-
-- Maven
+| Category | Technology |
+|-----------|------------|
+| Language | Java 21 |
+| Framework | Spring Boot 3 |
+| Security | Spring Security + JWT |
+| Database | MySQL |
+| ORM | Spring Data JPA + Hibernate |
+| Build Tool | Maven |
+| API Docs | Swagger / OpenAPI |
+| Testing | JUnit 5 + MockMvc |
+| Containerization | Docker |
+| Cloud | Railway |
+| CI | GitHub Actions |
 
 ---
 
-## Project Structure
+# 📁 Project Structure
 
-src/main/java
+```
+src/main/java/com/sajidh
 
 ├── config
-
 ├── controller
-
 ├── dto
-
 ├── exception
-
 ├── model
-
 ├── repository
-
 ├── security
-
 ├── service
-
-└── SpringBootLearningApplication
-
----
-
-## Running Locally
-
-Clone the repository
-
-```bash
-git clone https://github.com/Agentz47/spring-boot-learning.git
-```
-
-Move into the project
-
-```bash
-cd SpringBootLearning
-```
-
-Create a MySQL database
-
-```
-student_managements
-```
-
-Run the application
-
-```bash
-./mvnw spring-boot:run
+└── specification
 ```
 
 ---
 
-## Running with Docker
+# 🔐 Authentication
 
-Build and start containers
-
-```bash
-docker compose up --build
-```
-
-Stop containers
-
-```bash
-docker compose down
-```
----
-
-## API Documentation
-
-Swagger UI
-
-
-http://localhost:8080/swagger-ui/index.html
-
-OpenAPI JSON
-
-http://localhost:8080/v3/api-docs
+| Method | Endpoint |
+|---------|----------|
+| POST | /auth/register |
+| POST | /auth/login |
+| POST | /auth/refresh-token |
 
 ---
 
-## Authentication Flow
-Register
+# 📚 Student API
 
-↓
+| Method | Endpoint |
+|---------|----------|
+| GET | /students |
+| GET | /students/{id} |
+| POST | /students |
+| PUT | /students/{id} |
+| DELETE | /students/{id} |
 
-Login
+Supports:
 
-↓
-
-Access Token + Refresh Token
-
-↓
-
-Access Protected APIs
-
-↓
-
-Access Token Expired
-
-↓
-
-Refresh Token
-
-↓
-
-New Access Token
-
----
-
-## Security
-
-The application uses JWT authentication.
-
-Roles
-
-- USER
-- ADMIN
-
-ADMIN users can perform privileged operations such as deleting records.
-
-Access tokens are short-lived.
-
-Refresh tokens are stored in the database and rotated after every refresh request.
-
----
-
-## Testing
-
-Run all tests
-
-```bash
-./mvnw test
-```
----
-
-### The project includes
-
-- Unit Tests
-- Controller Tests
-- Mockito
-- MockMvc
-
-
----
-
-## Future Improvements
-
-```
-- Email Verification
-- Password Reset
 - Pagination
 - Sorting
 - Filtering
-- Redis Cache
-- GitHub Actions CI/CD
-- Kubernetes Deployment
+
+Example:
+
+```
+GET /students?page=0&size=10&sortBy=name&direction=asc
 ```
 
 ---
 
-## Architecture Diagram
+# 🐳 Docker
+
+Build
+
+```bash
+docker build -t student-api .
 ```
-              Client
-                 │
-                 ▼
-         Spring Boot API
-                 │
-      ┌──────────┴──────────┐
-      ▼                     ▼
-Spring Security       Swagger
-│
-▼
-JWT Authentication
-│
-▼
-Service Layer
-│
-▼
-Repository Layer
-│
-▼
-MySQL
+
+Run
+
+```bash
+docker compose up
 ```
 
 ---
 
+# ☁ Deployment
+
+Hosted on Railway.
+
+Swagger:
+
+https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html
+
+---
+
+## 🏗 Architecture Diagram
+
+The application follows a layered architecture with Spring Boot best practices.
+
+![Architecture](images/architecture.png.png)
+
+---
+
+# 🗄 Database Design
+
+![Database](images/database.png)
+
+---
 ## Screenshots
-![Main Menu](screenshots/swagger-home.png)
+![Swagger Home](images/swagger-home.png)
 
-![Main Menu](screenshots/swagger-auth.png)
+![Swagger Auth](images/swagger-auth.png)
 
-![Main Menu](screenshots/docker-running.png)
+![Docker](images/docker-running.png)
 
-![Main Menu](screenshots/docker-desktop.png)
+![Docker](images/docker-desktop.png)
 
-![Main Menu](screenshots/postman-register.png)
+![Postman](images/postman-register.png)
 
-![Main Menu](screenshots/postman-login.png)
+![Postman](images/postman-login.png)
 
-![Main Menu](screenshots/student-api.png)
+![Controller](images/student-api.png)
+
+![Github Actions](images/github-actions.png)
+
+![Railway](images/railway-deployment.png)
 
 ---
+````
+                        Browser / Postman
+                                │
+                                ▼
+                        Spring Boot API
+                                │
+                                ▼
+                        Spring Security
+                                │
+                                ▼
+                            JWT Filter
+                                │
+                                ▼
+                            Controller
+                                │
+                                ▼
+                            Service
+                                │
+                                ▼
+                            Repository
+                                │
+                                ▼
+                              MySQL
+````
+---
 
-## Author
+# 👨‍💻 Author
 
-Sajidh Yazeen
+**Sajidh Yazeen**
 
-Bachelor of Science (Hons) in Computer Science
-
-Software Engineering
+Bachelor of Computer Science (Software Engineering)

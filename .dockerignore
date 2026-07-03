@@ -2,6 +2,6 @@ target/
 .idea/
 .git/
 .gitignore
-README.md
+README1.md
 *.iml
 .env
