@@ -8,6 +8,30 @@
 
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
+---
+## Table of Contents
+
+## Table of Contents
+
+- [Overview](#-student-management-api)
+- [Live Demo](#-live-demo)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Authentication](#-authentication)
+- [Student API](#-student-api)
+- [Docker](#-docker)
+- [Deployment](#-deployment)
+- [Postman Collection](#-postman-collection)
+- [Architecture Diagram](#-architecture-diagram)
+- [Database Design](#-database-design)
+- [Application Screenshots](#-application-screenshots)
+- [Future Improvements](#-future-improvements)
+- [Links](#-links)
+- [Author](#-author)
+---
+
 # 🎓 Student Management API
 
 A production-ready RESTful API built using **Spring Boot 3**.
@@ -18,13 +42,11 @@ This project demonstrates modern backend development practices including authent
 
 # 🚀 Live Demo
 
-### API
+### 🌐 Live API
+[Live API](https://spring-boot-learning-production.up.railway.app)
 
-https://spring-boot-learning-production.up.railway.app
-
-### Swagger UI
-
-https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html
+### 📖 Swagger UI
+[Swagger UI](https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html)
 
 ---
 
@@ -63,6 +85,28 @@ https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html
 | Containerization | Docker |
 | Cloud | Railway |
 | CI | GitHub Actions |
+
+---
+
+# 🚀 Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/Agentz47/spring-boot-learning.git
+```
+
+Move into the project
+
+```bash
+cd spring-boot-learning
+```
+
+Run
+
+```bash
+docker compose up
+```
 
 ---
 
@@ -136,7 +180,7 @@ docker compose up
 
 # ☁ Deployment
 
-Hosted on Railway.
+The application is containerized using Docker and deployed on Railway. Continuous Integration is handled through GitHub Actions.
 
 Swagger:
 
@@ -144,11 +188,23 @@ https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html
 
 ---
 
+# 📬 Postman Collection
+
+A ready-to-use Postman collection is included in this repository.
+
+Location:
+
+postman/Student Management API.postman_collection.json
+
+Import it into Postman to test the API quickly.
+
+---
+
 ## 🏗 Architecture Diagram
 
 The application follows a layered architecture with Spring Boot best practices.
 
-![Architecture](images/architecture.png.png)
+![Architecture](images/architecture.png)
 
 ---
 
@@ -157,50 +213,63 @@ The application follows a layered architecture with Spring Boot best practices.
 ![Database](images/database.png)
 
 ---
-## Screenshots
+## 📷 Application Screenshots
+
+### Swagger
 ![Swagger Home](images/swagger-home.png)
 
 ![Swagger Auth](images/swagger-auth.png)
 
+---
+
+### Docker
 ![Docker](images/docker-running.png)
 
 ![Docker](images/docker-desktop.png)
 
+---
+
+### Postman
 ![Postman](images/postman-register.png)
 
 ![Postman](images/postman-login.png)
 
+---
+
+### Controller
 ![Controller](images/student-api.png)
 
+---
+
+### GitHub
 ![Github Actions](images/github-actions.png)
 
+---
+
+### Railway
 ![Railway](images/railway-deployment.png)
 
 ---
-````
-                        Browser / Postman
-                                │
-                                ▼
-                        Spring Boot API
-                                │
-                                ▼
-                        Spring Security
-                                │
-                                ▼
-                            JWT Filter
-                                │
-                                ▼
-                            Controller
-                                │
-                                ▼
-                            Service
-                                │
-                                ▼
-                            Repository
-                                │
-                                ▼
-                              MySQL
-````
+# 🚀 Future Improvements
+
+- Email verification
+- Password reset
+- Redis caching
+- Unit test coverage >90%
+- API versioning
+- Monitoring with Prometheus & Grafana
+- Kubernetes deployment
+
+---
+
+## 🔗 Links
+
+[Live API](https://spring-boot-learning-production.up.railway.app)
+
+[Swagger UI](https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html)
+
+[GitHub Repository](https://github.com/Agentz47/spring-boot-learning)
+
 ---
 
 # 👨‍💻 Author
