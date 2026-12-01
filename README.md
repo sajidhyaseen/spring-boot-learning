@@ -43,7 +43,7 @@ This project demonstrates modern backend development practices including authent
 # 🚀 Live Demo
 
 ### 🌐 Live API
-[Live API](https://spring-boot-learning-production.up.railway.app)
+[Live API](https://129-225-76-155.sslip.io/swagger-ui/index.html)
 
 ### 📖 Swagger UI
 [Swagger UI](https://129-225-76-155.sslip.io/swagger-ui/index.html)
