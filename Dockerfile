@@ -16,7 +16,7 @@ RUN ./mvnw clean package -DskipTests
 # Runtime Stage
 # ===========================
 
-FROM eclipse-temurin:21-jre-alpin
+FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
