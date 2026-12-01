@@ -46,7 +46,7 @@ This project demonstrates modern backend development practices including authent
 [Live API](https://spring-boot-learning-production.up.railway.app)
 
 ### 📖 Swagger UI
-[Swagger UI](https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html)
+[Swagger UI](https://129-225-76-155.sslip.io/swagger-ui/index.html)
 
 ---
 
@@ -264,9 +264,9 @@ The application follows a layered architecture with Spring Boot best practices.
 
 ## 🔗 Links
 
-[Live API](https://spring-boot-learning-production.up.railway.app)
+[Live API](https://129-225-76-155.sslip.io/swagger-ui/index.html)
 
-[Swagger UI](https://spring-boot-learning-production.up.railway.app/swagger-ui/index.html)
+[Swagger UI](https://129-225-76-155.sslip.io/swagger-ui/index.html)
 
 [GitHub Repository](https://github.com/Agentz47/spring-boot-learning)
 
