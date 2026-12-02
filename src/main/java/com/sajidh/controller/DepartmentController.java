@@ -1,5 +1,6 @@
 package com.sajidh.controller;
 
+import com.sajidh.dto.DepartmentRequestDTO;
 import com.sajidh.model.Department;
 import com.sajidh.service.DepartmentService;
 import jakarta.validation.Valid;
@@ -25,10 +26,10 @@ public class DepartmentController {
     @PostMapping
     public Department department(
             @Valid
-            @RequestBody Department department
+            @RequestBody DepartmentRequestDTO request
     ) {
 
-        return service.addDepartment(department);
+        return service.addDepartment(request);
     }
 
     @GetMapping
@@ -48,12 +49,12 @@ public class DepartmentController {
     @PutMapping("/{id}")
     public Department updateDepartment(
             @PathVariable int id,
-            @RequestBody Department department
+            @Valid @RequestBody DepartmentRequestDTO request
     ) {
 
         return service.updateDepartment(
                 id,
-                department
+                request
         );
     }
 

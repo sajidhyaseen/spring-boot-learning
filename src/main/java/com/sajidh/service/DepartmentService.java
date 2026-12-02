@@ -1,5 +1,6 @@
 package com.sajidh.service;
 
+import com.sajidh.dto.DepartmentRequestDTO;
 import com.sajidh.exception.DepartmentNotFoundException;
 import com.sajidh.model.Department;
 import com.sajidh.repository.DepartmentRepository;
@@ -36,8 +37,11 @@ public class DepartmentService {
     }
 
     public Department addDepartment(
-            Department department
+            DepartmentRequestDTO request
     ) {
+
+        Department department = new Department();
+        department.setName(request.getName());
 
         return repository.save(department);
     }
@@ -57,7 +61,7 @@ public class DepartmentService {
 
     public Department updateDepartment(
             int id,
-            Department updateDepartment
+            DepartmentRequestDTO request
     ) {
 
         Department existingDepartment =
@@ -70,7 +74,7 @@ public class DepartmentService {
         }
 
         existingDepartment.setName(
-                updateDepartment.getName()
+                request.getName()
         );
 
         return repository.save(
