@@ -59,17 +59,19 @@ public class JwtAuthenticationFilter
         String token =
                 authHeader.substring(7);
 
-        String username =
-                jwtService.extractUsername(
-                        token
-                );
-         {
+        try {
+
+            String username =
+                    jwtService.extractUsername(
+                            token
+                    );
 
             UserDetails userDetails =
                     userDetailsService
                             .loadUserByUsername(
                                     username
                             );
+
             if (
                     jwtService.isTokenValid(
                             token,
@@ -92,11 +94,16 @@ public class JwtAuthenticationFilter
 
             }
 
-            filterChain.doFilter(
-                    request,
-                    response
-            );
+        } catch (Exception ex) {
+
+            SecurityContextHolder.clearContext();
+
         }
+
+        filterChain.doFilter(
+                request,
+                response
+        );
     }
 
 

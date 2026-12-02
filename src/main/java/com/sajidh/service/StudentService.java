@@ -141,6 +141,12 @@ public class StudentService {
             int id
     ) {
 
+        if (!repository.existsById(id)) {
+            throw new StudentNotFoundException(
+                    "Student not found with ID: " + id
+            );
+        }
+
         repository.deleteById(id);
     }
 
@@ -152,13 +158,11 @@ public class StudentService {
 
         Student existingStudent =
                 repository.findById(id)
-                        .orElse(null);
-
-        if (existingStudent == null) {
-
-            return null;
-
-        }
+                        .orElseThrow(
+                                () -> new StudentNotFoundException(
+                                        "Student not found with ID: " + id
+                                )
+                        );
 
         existingStudent.setName(
                 updateStudent.getName()
@@ -171,6 +175,17 @@ public class StudentService {
         existingStudent.setCourse(
                 updateStudent.getCourse()
         );
+
+        Department department =
+                departmentRepository.findById(
+                        updateStudent.getDepartmentId()
+                ).orElseThrow(
+                        () -> new DepartmentNotFoundException(
+                                "Department not found with ID: " + updateStudent.getDepartmentId()
+                        )
+                );
+
+        existingStudent.setDepartment(department);
 
         return repository.save(
                 existingStudent

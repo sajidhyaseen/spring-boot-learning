@@ -46,6 +46,12 @@ public class DepartmentService {
             int id
     ) {
 
+        if (!repository.existsById(id)) {
+            throw new DepartmentNotFoundException(
+                    "Department not found with ID: " + id
+            );
+        }
+
         repository.deleteById(id);
     }
 
