@@ -70,6 +70,27 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(
+            DepartmentNotFoundException.class
+    )
+    @ResponseStatus(
+            HttpStatus.NOT_FOUND
+    )
+    public ErrorResponse handleDepartmentNotFound(
+            DepartmentNotFoundException ex,
+            HttpServletRequest request
+    ) {
+
+        return new ErrorResponse(
+                LocalDateTime.now(),
+                HttpStatus.NOT_FOUND.value(),
+                HttpStatus.NOT_FOUND.getReasonPhrase(),
+                ex.getMessage(),
+                List.of(),
+                request.getRequestURI()
+        );
+    }
+
 
 
     @ExceptionHandler(

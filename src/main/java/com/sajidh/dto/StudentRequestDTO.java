@@ -2,6 +2,7 @@ package com.sajidh.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -27,6 +28,9 @@ public class StudentRequestDTO {
     )
     private String course;
 
-    private int departmentId;
+    @NotNull(
+            message = "Department ID cannot be null"
+    )
+    private Integer departmentId;
 
 }
